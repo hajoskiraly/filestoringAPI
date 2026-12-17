@@ -6,7 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<FilestoreContext>(options => 
 {
-    options.UseMySQL();
+    options.UseMySQL(builder.Configuration.GetConnectionString("MySql")!);
 });
 
 // Add services to the container.
