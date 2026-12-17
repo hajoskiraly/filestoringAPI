@@ -1,6 +1,13 @@
+using filestoringAPI.Models;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<FilestoreContext>(options => 
+{
+    options.UseMySQL();
+});
 
 // Add services to the container.
 
